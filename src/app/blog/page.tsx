@@ -2,7 +2,7 @@ import { BlogPosts } from "../components/posts"
 
 export const metadata = {
   title: 'Blog',
-  description: 'Read my blog.',
+  description: 'Welcome to my blog...',
 }
 
 export default function Page() {
