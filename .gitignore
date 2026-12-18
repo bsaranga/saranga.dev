@@ -5,6 +5,13 @@ node_modules/
 dist/
 *.log
 
+# nginx runtime (project-local)
+logs/
+tmp/
+
+# generated site assets
+public/styles.css
+
 # env
 .env
 .env*.local

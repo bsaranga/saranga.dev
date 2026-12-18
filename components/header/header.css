@@ -1,0 +1,31 @@
+/* Header component — later in the bundle than base, so it wins ties. */
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.site-title {
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-header nav a {
+  color: #444;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header { border-bottom-color: #333; }
+  .site-header nav a { color: #bbb; }
+}
