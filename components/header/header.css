@@ -1,31 +1,55 @@
-/* Header component — later in the bundle than base, so it wins ties. */
+/* Header — name and links, nothing else. */
 
-.site-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #ddd;
-}
+@layer components {
+  .site-header {
+    border-block-end: 1px solid var(--rule);
+  }
 
-.site-title {
-  font-weight: 600;
-  text-decoration: none;
-  color: inherit;
-}
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
+    padding-block: var(--space-md);
+    inline-size: min(100% - 2 * var(--page-inline), var(--shell));
+    margin-inline: auto;
+  }
 
-.site-header nav a {
-  color: #444;
-  text-decoration: none;
-}
+  .site-name {
+    font-size: var(--text-md);
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
 
-.site-header nav a:hover {
-  text-decoration: underline;
-}
+  .site-name:hover {
+    color: var(--rust);
+  }
 
-@media (prefers-color-scheme: dark) {
-  .site-header { border-bottom-color: #333; }
-  .site-header nav a { color: #bbb; }
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.15rem;
+  }
+
+  .site-nav a {
+    font-size: var(--text-sm);
+    font-weight: 470;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .site-nav a:hover {
+    color: var(--rust);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 560;
+    text-decoration: underline;
+    text-decoration-color: var(--rust);
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 1.5px;
+  }
 }

@@ -1,18 +1,38 @@
-/* Footer component */
+/* Footer — quiet close. */
 
-.site-footer {
-  margin-top: 3rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #ddd;
-  font-size: 0.875rem;
-}
+@layer components {
+  .site-footer {
+    margin-block-start: var(--space-2xl);
+    border-block-start: 1px solid var(--rule);
+    padding-block: var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
 
-.site-footer p {
-  margin: 0;
-  color: #666;
-}
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    inline-size: min(100% - 2 * var(--page-inline), var(--shell));
+    margin-inline: auto;
+  }
 
-@media (prefers-color-scheme: dark) {
-  .site-footer { border-top-color: #333; }
-  .site-footer p { color: #888; }
+  .site-footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.15rem;
+  }
+
+  .site-footer a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--rust);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
 }

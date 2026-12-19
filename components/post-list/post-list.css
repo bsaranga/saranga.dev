@@ -1,0 +1,219 @@
+/* Writing lists and article chrome.
+   Dispatch: unequal weight. Script: personal opening. No badges, no cards. */
+
+@layer components {
+  /* — Home opening (script) — */
+  .opening {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+
+  .opening h1 {
+    font-size: var(--text-display);
+    font-weight: 520;
+    letter-spacing: -0.024em;
+    max-inline-size: 18ch;
+  }
+
+  .opening .line {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+    max-inline-size: 28ch;
+    color: var(--ink-soft);
+  }
+
+  .opening .line strong {
+    color: var(--ink);
+    font-weight: 560;
+  }
+
+  .opening .action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    margin-block-start: var(--space-xs);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.65em 1.15em;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 560;
+    font-size: var(--text-sm);
+  }
+
+  .btn:hover {
+    background: var(--rust);
+    color: var(--paper);
+  }
+
+  .action .aside {
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  /* — Unequal-weight writing list (dispatch) — */
+  .writing {
+    padding-block: var(--space-lg) var(--space-xl);
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .writing-lead {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block-end: var(--space-xl);
+    border-block-end: 1px solid var(--rule);
+    max-inline-size: 36rem;
+  }
+
+  .writing-lead .meta {
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  .writing-lead h2 {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.032em;
+  }
+
+  .writing-lead h2 a {
+    text-decoration: none;
+  }
+
+  .writing-lead h2 a:hover {
+    color: var(--rust);
+  }
+
+  .writing-lead p {
+    font-size: var(--text-md);
+    color: var(--ink-soft);
+    max-inline-size: 36ch;
+    line-height: var(--leading-snug);
+  }
+
+  .writing-rest {
+    display: grid;
+    gap: var(--space-lg);
+    max-inline-size: 36rem;
+  }
+
+  .writing-rest li {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .writing-rest .meta {
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  .writing-rest h3 {
+    font-size: var(--text-md);
+    font-weight: 560;
+    letter-spacing: -0.022em;
+  }
+
+  .writing-rest h3 a {
+    text-decoration: none;
+  }
+
+  .writing-rest h3 a:hover {
+    color: var(--rust);
+  }
+
+  .writing-rest p {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    max-inline-size: 42ch;
+    line-height: var(--leading-snug);
+  }
+
+  /* — Page headers (blog index, about) — */
+  .page-head {
+    padding-block: var(--space-xl) var(--space-lg);
+    display: grid;
+    gap: var(--space-sm);
+    max-inline-size: 32rem;
+  }
+
+  .page-head h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .page-head p {
+    font-size: var(--text-md);
+    color: var(--ink-soft);
+    line-height: var(--leading-snug);
+    max-inline-size: 32ch;
+  }
+
+  /* — Article — */
+  .article-head {
+    padding-block: var(--space-xl) var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+    max-inline-size: 36rem;
+  }
+
+  .article-head h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .article-head .lede {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.018em;
+    color: var(--ink-soft);
+    max-inline-size: 32ch;
+  }
+
+  .article-head .meta {
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  .article-foot {
+    margin-block-start: var(--space-2xl);
+    padding-block-start: var(--space-md);
+    border-block-start: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    font-size: var(--text-sm);
+  }
+
+  .article-foot a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .article-foot a:hover {
+    color: var(--rust);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  /* — Note block on about / resources — */
+  .note {
+    margin-block-start: var(--space-lg);
+    padding: var(--space-md) var(--space-md);
+    background: var(--paper-raised);
+    border-inline-start: 2px solid var(--rust);
+    max-inline-size: var(--measure);
+  }
+
+  .note p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+}
