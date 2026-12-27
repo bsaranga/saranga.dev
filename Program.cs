@@ -38,14 +38,14 @@ app.UseStaticFiles(new StaticFileOptions
 app.MapGet("/", (ContentLibrary content) =>
     Page.View(
         "home",
-        new WritingListModel(content.Posts, Curated.All),
+        new WritingListModel(content.Posts),
         title: "saranga.dev",
         description: "Notes on shipping software that lasts. Opinionated where it matters."));
 
 app.MapGet("/blog", (ContentLibrary content) =>
     Page.View(
         "blog/index",
-        new WritingListModel(content.Posts, Curated.All),
+        new WritingListModel(content.Posts),
         title: "Writing — saranga.dev",
         description: "Essays on software, product, and craft."));
 

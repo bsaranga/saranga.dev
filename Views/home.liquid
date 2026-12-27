@@ -1,15 +1,32 @@
-<section class="opening">
-  <h1>Software that survives.</h1>
-  <p class="line">
-    I’m Saranga. I write about the decisions that still look right
-    after the system has been running for a year — and the ones that
-    <strong>quietly fall apart</strong>.
-  </p>
-  <div class="action">
-    {% if model.Lead %}
-    <a class="btn" href="{{ model.Lead.Url }}">Read the latest</a>
-    {% endif %}
-    <span class="aside">or <a href="/blog">browse everything</a></span>
+<section class="intro">
+  <figure class="intro__portrait">
+    <!-- Swap the placeholder for a real photo:
+         <img class="portrait" src="/static/img/portrait.jpg" alt="Saranga" width="640" height="640">
+         and drop the file in static/img/portrait.jpg -->
+    <div class="portrait portrait--placeholder" role="img" aria-label="Portrait of Saranga">
+      <span>Portrait</span>
+    </div>
+  </figure>
+
+  <div class="intro__text">
+    <p class="intro__eyebrow">Full-stack .NET developer · Colombo, Sri Lanka</p>
+    <h1>I’m Saranga.</h1>
+    <p class="line">
+      Currently learning about AI/ML. I’ve spent my career on software products
+      end to end — architecture, UI, delivery, and the messy parts nobody puts
+      on a slide.
+    </p>
+    <p class="line">
+      This site is where I write about the decisions that still look right after
+      the system has been running for a year — and the ones that
+      <strong>quietly fall apart</strong>.
+    </p>
+    <div class="action">
+      {% if model.Lead %}
+      <a class="btn" href="{{ model.Lead.Url }}">Read the latest</a>
+      {% endif %}
+      <span class="aside">or <a href="/blog">browse everything</a></span>
+    </div>
   </div>
 </section>
 

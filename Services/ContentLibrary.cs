@@ -24,8 +24,6 @@ public sealed partial class ContentLibrary
 
     public IReadOnlyList<Document> Posts => _posts;
 
-    public IReadOnlyList<Document> Pages => _pages.Values.ToList();
-
     public Document? Page(string slug) =>
         _pages.TryGetValue(slug, out var page) ? page : null;
 

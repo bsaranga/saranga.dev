@@ -10,7 +10,7 @@ Without them the app listens on `PORT` or `--port`, default 8080.
 Program.cs          endpoints (MapGet → Page.View → HTML)
 Rendering/          ITemplateEngine, FluidTemplateEngine, ViewRenderer, ViewResult
 Models/             Document, WritingListModel, PostModel, PageModel
-Services/           ContentLibrary, Curated
+Services/           ContentLibrary
 Views/              .liquid templates, _layout wraps the view as {{ content | raw }}
 static/             site.css, favicon, fonts
 content/            pages/*.liquid, posts/*.liquid — Liquid body, <meta> front matter
