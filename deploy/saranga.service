@@ -1,0 +1,25 @@
+[Unit]
+Description=saranga.dev
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=bsaranga
+WorkingDirectory=/var/www/saranga/current
+ExecStart=/usr/bin/dotnet /var/www/saranga/current/Saranga.dll
+Restart=always
+RestartSec=3
+
+# Backend for Caddy: loopback only, no TLS of its own.
+Environment=ASPNETCORE_URLS=http://127.0.0.1:8080
+Environment=DOTNET_ENVIRONMENT=Production
+
+# The app only reads Views/, content/ and static/. It writes nothing.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

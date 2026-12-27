@@ -1,0 +1,23 @@
+# Caddy is the public edge for saranga.dev: it terminates TLS (automatic
+# Let's Encrypt, automatic renewal) and proxies to the app on loopback.
+# The app never sees TLS and never binds a public port.
+#
+# Installed to /etc/caddy/Caddyfile by deploy/setup-server.sh.
+
+# www → apex, permanent. Caddy still gets a certificate for it.
+www.saranga.dev {
+	redir https://saranga.dev{uri} permanent
+}
+
+saranga.dev {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8080
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
