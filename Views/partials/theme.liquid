@@ -1,0 +1,15 @@
+<div class="theme" id="theme" role="group" aria-label="Color theme"
+     {% if theme == "light" %}data-theme="light"{% elsif theme == "dark" %}data-theme="dark"{% endif %}>
+  <a class="theme__btn" href="/theme/light"
+     hx-get="/theme/light"
+     hx-target="#theme"
+     hx-swap="outerHTML"
+     data-theme-set="light"
+     {% if theme == "light" %}aria-current="true"{% endif %}>Light</a>
+  <a class="theme__btn" href="/theme/dark"
+     hx-get="/theme/dark"
+     hx-target="#theme"
+     hx-swap="outerHTML"
+     data-theme-set="dark"
+     {% if theme == "dark" %}aria-current="true"{% endif %}>Dark</a>
+</div>

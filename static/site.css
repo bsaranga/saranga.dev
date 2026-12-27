@@ -88,6 +88,20 @@
 
     accent-color: var(--rust);
   }
+
+  /* Two-step theming. The switcher in the header carries data-theme once a
+     choice is made, and :root:has() folds that up into color-scheme — which is
+     all it takes, because every colour above is light-dark(). With no choice
+     the switcher carries nothing, so the page keeps following the system.
+     The switcher is server-rendered (a cookie, then a fragment swap), so this
+     needs no script of its own. */
+  :root:has(.theme[data-theme="light"]) {
+    color-scheme: light;
+  }
+
+  :root:has(.theme[data-theme="dark"]) {
+    color-scheme: dark;
+  }
 }
 
 @layer base {
@@ -289,6 +303,7 @@
 
 @layer components {
   .site-header {
+    position: relative;
     border-block-end: 1px solid var(--rule);
   }
 
@@ -339,6 +354,78 @@
     text-underline-offset: 0.28em;
     text-decoration-thickness: 1.5px;
   }
+
+  .site-header__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  /* Wide: the switcher sits in the header bar's own right corner — past the
+     content column, out at the page edge. The row reserves room so the nav
+     never crowds it. Below this the column fills the row, so the switcher just
+     trails the nav as it always did. */
+  @media (min-width: 48rem) {
+    .site-header__inner {
+      padding-inline-end: 8.5rem;
+    }
+
+    .site-header .theme {
+      position: absolute;
+      inset-inline-end: var(--page-inline);
+      top: 50%;
+      translate: 0 -50%;
+    }
+  }
+
+  /* — Theme switcher: two steps, Light | Dark. Real links — they work with
+        htmx as a fragment swap and without it as plain navigation. — */
+  .theme {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--rule);
+  }
+
+  .theme__btn {
+    font-size: var(--text-xs);
+    font-weight: 560;
+    letter-spacing: 0.02em;
+    padding: 0.35em 0.75em;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .theme__btn:hover {
+    color: var(--ink);
+    background: var(--paper-raised);
+  }
+
+  /* Chosen step. */
+  .theme__btn[aria-current="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .theme__btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Not chosen yet: mark whichever step the system is showing. */
+  @media (prefers-color-scheme: light) {
+    :root:not(:has(.theme[data-theme])) .theme__btn[data-theme-set="light"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(.theme[data-theme])) .theme__btn[data-theme-set="dark"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
 }
 /* Writing lists and article chrome.
    Dispatch: unequal weight. Script: personal opening. No badges, no cards. */
@@ -365,11 +452,45 @@
   }
 
   .portrait {
+    display: block;
     inline-size: 100%;
     aspect-ratio: 1;
     object-fit: cover;
     background: var(--paper-raised);
     border-radius: 0.5rem;
+  }
+
+  /* Two portraits, one visible. The theme decides exactly as it does for the
+     colours: a chosen step on the switcher, else the system. display:none keeps
+     the hidden one out of the accessibility tree too. */
+  .portrait--dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(.theme[data-theme])) .portrait--light {
+      display: none;
+    }
+
+    :root:not(:has(.theme[data-theme])) .portrait--dark {
+      display: block;
+    }
+  }
+
+  :root:has(.theme[data-theme="light"]) .portrait--light {
+    display: block;
+  }
+
+  :root:has(.theme[data-theme="light"]) .portrait--dark {
+    display: none;
+  }
+
+  :root:has(.theme[data-theme="dark"]) .portrait--light {
+    display: none;
+  }
+
+  :root:has(.theme[data-theme="dark"]) .portrait--dark {
+    display: block;
   }
 
   .intro__eyebrow {

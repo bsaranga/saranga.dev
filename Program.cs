@@ -49,6 +49,26 @@ app.MapGet("/blog", (ContentLibrary content) =>
         title: "Writing — saranga.dev",
         description: "Essays on software, product, and craft."));
 
+// Theme preference. The switcher links point here — real URLs that work with or
+// without htmx. htmx gets the new switcher fragment (the page re-themes via the
+// :root:has(.theme[data-theme]) rules in site.css); a plain follow of the link
+// sets the cookie and lands back on the page it came from.
+app.MapGet("/theme/{step}", (HttpContext http, string step) =>
+{
+    var theme = step.Equals("dark", StringComparison.OrdinalIgnoreCase) ? "dark" : "light";
+    http.Response.Cookies.Append(ThemePreference.CookieName, theme, ThemePreference.Cookie);
+
+    if (!string.Equals(http.Request.Headers["HX-Request"], "true", StringComparison.OrdinalIgnoreCase))
+    {
+        return Results.Redirect(ReturnPath(http.Request));
+    }
+
+    return Page.View(
+        "partials/theme",
+        layout: null,
+        extras: new Dictionary<string, object?> { ["theme"] = theme });
+});
+
 app.MapGet("/blog/{slug}", async (string slug, ContentLibrary content, ViewRenderer views) =>
 {
     var post = content.Post(slug);
@@ -89,3 +109,12 @@ static ViewResult NotFound() =>
 /// <summary>Content is Liquid: evaluate the body template, then hand the HTML to the view.</summary>
 static async Task<Document> RenderAsync(ViewRenderer views, Document doc) =>
     doc with { BodyHtml = await views.RenderSourceAsync(doc.BodyLiquid, doc) };
+
+/// <summary>Where a non-htmx theme change should land: the page it came from.</summary>
+static string ReturnPath(HttpRequest request)
+{
+    var referer = request.Headers.Referer.ToString();
+    return Uri.TryCreate(referer, UriKind.Absolute, out var uri) && uri.Host == request.Host.Host
+        ? uri.PathAndQuery
+        : "/";
+}
