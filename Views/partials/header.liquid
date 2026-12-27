@@ -7,7 +7,7 @@
         <ul>
           <li><a href="/"{% if path == '/' %} aria-current="page"{% endif %}>Home</a></li>
           <li><a href="/blog"{% if path == '/blog' or path contains '/blog/' %} aria-current="page"{% endif %}>Writing</a></li>
-          <li><a href="/about"{% if path == '/about' %} aria-current="page"{% endif %}>About</a></li>
+          <li><a href="/resume"{% if path == '/resume' %} aria-current="page"{% endif %}>Resume</a></li>
         </ul>
       </nav>
       {% include 'partials/theme' %}

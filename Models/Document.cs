@@ -4,7 +4,7 @@ namespace Saranga.Models;
 /// A document on disk: a Liquid file whose front matter is a run of
 /// <c><meta></c> tags, then the body template.
 /// <code>
-/// <meta name="title" content="About — saranga.dev">
+/// <meta name="title" content="Resume — saranga.dev">
 /// <meta name="description" content="...">
 ///
 /// <p>Body can use Liquid.</p>

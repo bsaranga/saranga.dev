@@ -77,6 +77,6 @@ Restart is required: content and templates are loaded once at startup.
 - [ ] `/` — hero, "Read the latest", writing list
 - [ ] `/blog` — writing index
 - [ ] `/blog/from-code-monkey-to-product-engineer` — post, date, read time
-- [ ] `/about`, `/lrhof` — content pages
+- [ ] `/resume`, `/lrhof` — content pages
 - [ ] `/nope` — styled 404
 - [ ] `/static/site.css`, `/static/favicon.svg`, `/static/fonts/font.css` — 200
