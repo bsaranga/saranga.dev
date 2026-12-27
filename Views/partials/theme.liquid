@@ -1,15 +1,16 @@
-<div class="theme" id="theme" role="group" aria-label="Color theme"
+<div class="theme" id="theme"
      {% if theme == "light" %}data-theme="light"{% elsif theme == "dark" %}data-theme="dark"{% endif %}>
-  <a class="theme__btn" href="/theme/light"
-     hx-get="/theme/light"
-     hx-target="#theme"
-     hx-swap="outerHTML"
-     data-theme-set="light"
-     {% if theme == "light" %}aria-current="true"{% endif %}>Light</a>
-  <a class="theme__btn" href="/theme/dark"
+  <!-- A single toggle: two real links stacked in the same spot, and the theme
+       shows only the one you haven't taken yet. See .theme__toggle--* in site.css.
+       htmx swaps this fragment; without it the link is plain navigation. -->
+  <a class="theme__toggle theme__toggle--to-dark" href="/theme/dark"
      hx-get="/theme/dark"
      hx-target="#theme"
      hx-swap="outerHTML"
-     data-theme-set="dark"
-     {% if theme == "dark" %}aria-current="true"{% endif %}>Dark</a>
+     aria-label="Switch to dark theme">Dark</a>
+  <a class="theme__toggle theme__toggle--to-light" href="/theme/light"
+     hx-get="/theme/light"
+     hx-target="#theme"
+     hx-swap="outerHTML"
+     aria-label="Switch to light theme">Light</a>
 </div>
