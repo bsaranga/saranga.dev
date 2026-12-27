@@ -354,14 +354,14 @@
 
   @media (min-width: 44rem) {
     .intro {
-      grid-template-columns: 13rem minmax(0, 1fr);
+      grid-template-columns: 15rem minmax(0, 1fr);
       gap: var(--space-xl);
     }
   }
 
   .intro__portrait {
     margin: 0;
-    max-inline-size: 13rem;
+    max-inline-size: 15rem;
   }
 
   .portrait {
@@ -369,16 +369,7 @@
     aspect-ratio: 1;
     object-fit: cover;
     background: var(--paper-raised);
-  }
-
-  .portrait--placeholder {
-    display: grid;
-    place-items: center;
-    border: 1px dashed var(--rule);
-    color: var(--ink-faint);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    border-radius: 0.5rem;
   }
 
   .intro__eyebrow {
