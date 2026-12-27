@@ -1,0 +1,16 @@
+<section class="opening">
+  <h1>Software that survives.</h1>
+  <p class="line">
+    I’m Saranga. I write about the decisions that still look right
+    after the system has been running for a year — and the ones that
+    <strong>quietly fall apart</strong>.
+  </p>
+  <div class="action">
+    {% if model.Lead %}
+    <a class="btn" href="{{ model.Lead.Url }}">Read the latest</a>
+    {% endif %}
+    <span class="aside">or <a href="/blog">browse everything</a></span>
+  </div>
+</section>
+
+{% include 'partials/writing-list' %}

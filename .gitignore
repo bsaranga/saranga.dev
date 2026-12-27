@@ -1,16 +1,8 @@
-# dependencies
-node_modules/
-
 # build / runtime output
-dist/
+bin/
+obj/
+publish/
 *.log
-
-# nginx runtime (project-local)
-logs/
-tmp/
-
-# generated site assets
-public/styles.css
 
 # env
 .env
@@ -18,8 +10,3 @@ public/styles.css
 
 # editor / OS
 .DS_Store
-
-# legacy Next.js (kept for the _archived reference)
-/.next/
-/out/
-/coverage

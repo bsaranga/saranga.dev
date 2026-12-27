@@ -1,0 +1,21 @@
+<article>
+  <header class="article-head">
+    <h1>{{ model.Post.Title }}</h1>
+    {% if model.Post.Lede %}
+    <p class="lede">{{ model.Post.Lede }}</p>
+    {% endif %}
+    <p class="meta">
+      <time datetime="{{ model.Post.DateMachine }}">{{ model.Post.DateDisplay }}</time>
+      {%- if model.Post.Minutes %} · ~{{ model.Post.Minutes }} min{% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ model.Post.BodyHtml | raw }}
+  </div>
+
+  <footer class="article-foot">
+    <a href="/blog">All writing</a>
+    <a href="/about">About</a>
+  </footer>
+</article>

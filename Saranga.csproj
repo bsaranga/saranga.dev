@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Saranga</RootNamespace>
+    <AssemblyName>Saranga</AssemblyName>
+    <!-- Previous implementations live here; they must not compile into this one. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);archived/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fluid.Core" Version="2.*" />
+  </ItemGroup>
+
+  <!-- The Web SDK only ships .cshtml/.json/wwwroot by default. Without this,
+       templates load under `dotnet run` (content root = project folder) and
+       then go missing after `dotnet publish`. -->
+  <ItemGroup>
+    <None Remove="Views\**\*" />
+    <Content Include="Views\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="static\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="content\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

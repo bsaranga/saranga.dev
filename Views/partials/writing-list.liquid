@@ -1,0 +1,30 @@
+<section class="writing" aria-label="Writing">
+  {% if model.Lead %}
+  <article class="writing-lead">
+    <p class="meta"><time datetime="{{ model.Lead.DateMachine }}">{{ model.Lead.DateDisplay }}</time></p>
+    <h2>
+      <a href="{{ model.Lead.Url }}">{{ model.Lead.Title }}</a>
+    </h2>
+    <p>{{ model.Lead.SummaryOrLede }}</p>
+  </article>
+  {% endif %}
+
+  {% if model.HasMore %}
+  <ul class="writing-rest">
+    {% for post in model.Rest %}
+    <li>
+      <p class="meta"><time datetime="{{ post.DateMachine }}">{{ post.DateDisplay }}</time></p>
+      <h3><a href="{{ post.Url }}">{{ post.Title }}</a></h3>
+      <p>{{ post.SummaryOrLede }}</p>
+    </li>
+    {% endfor %}
+    {% for item in model.Curated %}
+    <li>
+      <p class="meta">{{ item.Kind }}</p>
+      <h3><a href="{{ item.Url }}">{{ item.Title }}</a></h3>
+      <p>{{ item.Summary }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
