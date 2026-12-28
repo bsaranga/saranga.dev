@@ -697,6 +697,25 @@
     max-inline-size: 16em;
   }
 
+  /* — Page head with a corner action (the resume): the title block keeps its
+       measure while the button rides the content area's right edge. — */
+  .page-head--action {
+    max-inline-size: none;
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .page-head--action > div {
+    max-inline-size: 32rem;
+  }
+
+  .page-head--action .btn {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
   /* — Article — */
   .article-head {
     padding-block: var(--space-xl) var(--space-lg);

@@ -82,10 +82,16 @@ app.MapGet("/blog/{slug}", async (string slug, ContentLibrary content, ViewRende
         description: doc.Description);
 });
 
-app.MapGet("/{slug}", async (string slug, ContentLibrary content, ViewRenderer views) =>
+app.MapGet("/{slug}", async (HttpContext http, string slug, ContentLibrary content, ViewRenderer views) =>
 {
     var page = content.Page(slug);
     if (page is null) return NotFound();
+
+    http.Response.Headers.Vary = "Accept";
+
+    // A page can carry a PDF twin (static/{slug}.pdf — see deploy/make-resume-pdf.sh).
+    var pdf = PdfTwin(http.Request, slug);
+    if (pdf is not null) return pdf;
 
     var doc = await RenderAsync(views, page);
     return Page.View("page", new PageModel(doc), title: doc.Title, description: doc.Description);
@@ -105,6 +111,46 @@ static ViewResult NotFound() =>
         title: "Not found — saranga.dev",
         description: "That page isn't here.",
         statusCode: 404);
+
+/// <summary>The PDF twin of a page when the client prefers PDF and one was built.</summary>
+static IResult? PdfTwin(HttpRequest request, string slug)
+{
+    if (!PrefersPdf(request)) return null;
+
+    var env = request.HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
+    var path = Path.Combine(env.ContentRootPath, "static", $"{slug}.pdf");
+    return File.Exists(path) ? Results.File(path, "application/pdf") : null;
+}
+
+/// <summary>
+/// True when Accept ranks application/pdf above text/html. The header is
+/// matched as media ranges, so */* and application/* count for PDF too;
+/// absence and ties go to HTML.
+/// </summary>
+static bool PrefersPdf(HttpRequest request)
+{
+    var accept = request.GetTypedHeaders().Accept;
+    if (accept is null || accept.Count == 0) return false;
+
+    double html = 0, pdf = 0;
+    foreach (var entry in accept)
+    {
+        var quality = entry.Quality ?? 1;
+        var media = entry.MediaType.Value;
+
+        if (string.Equals(media, "application/pdf", StringComparison.OrdinalIgnoreCase)) pdf = Math.Max(pdf, quality);
+        else if (string.Equals(media, "text/html", StringComparison.OrdinalIgnoreCase)) html = Math.Max(html, quality);
+        else if (string.Equals(media, "text/*", StringComparison.OrdinalIgnoreCase)) html = Math.Max(html, quality);
+        else if (string.Equals(media, "application/*", StringComparison.OrdinalIgnoreCase)) pdf = Math.Max(pdf, quality);
+        else if (string.Equals(media, "*/*", StringComparison.OrdinalIgnoreCase))
+        {
+            html = Math.Max(html, quality);
+            pdf = Math.Max(pdf, quality);
+        }
+    }
+
+    return pdf > html;
+}
 
 /// <summary>Content is Liquid: evaluate the body template, then hand the HTML to the view.</summary>
 static async Task<Document> RenderAsync(ViewRenderer views, Document doc) =>

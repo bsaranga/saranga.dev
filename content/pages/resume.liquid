@@ -1,9 +1,37 @@
 <meta name="title" content="Resume — saranga.dev">
 <meta name="description" content="Saranga Buwaneka — Lead Full Stack Engineer, language agnostic developer in Colombo, Sri Lanka.">
 
-<header class="page-head">
-  <h1>Resume</h1>
-  <p>Lead Full Stack Engineer @ Gapstars x OpenUp. Colombo, Sri Lanka.</p>
+<header class="page-head page-head--action">
+  <div>
+    <h1>Resume</h1>
+    <p>Lead Full Stack Engineer @ Gapstars x OpenUp. Colombo, Sri Lanka.</p>
+  </div>
+
+  <!-- PDF button: htmx asks for this same URL with Accept: application/pdf and
+       the endpoint answers with the PDF twin (see Program.cs). htmx has no
+       notion of file downloads, so hx-on::before:response takes the fetch
+       response as one before htmx consumes the body; without htmx the link
+       falls back to the built PDF directly. -->
+  <a class="btn" href="/static/resume.pdf" download
+     hx-get="/resume"
+     hx-headers='{"Accept": "application/pdf"}'
+     hx-swap="none"
+     hx-on::before:response="
+       var res = event.detail.ctx.response;
+       if (res.status === 200 && (res.raw.headers.get('content-type') || '').indexOf('pdf') !== -1) {
+         event.preventDefault();
+         res.raw.blob().then(function (blob) {
+           var url = URL.createObjectURL(blob);
+           var a = document.createElement('a');
+           a.href = url;
+           a.download = 'Saranga-Buwaneka-Resume.pdf';
+           document.body.appendChild(a);
+           a.click();
+           a.remove();
+           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+         });
+       }
+     ">Download PDF</a>
 </header>
 
 <div class="prose resume">
@@ -255,7 +283,8 @@
     <p>Available upon request.</p>
   </section>
 
-  <section class="resume__section">
+  <!-- resume__elsewhere is hidden in the printed PDF — those links sit in its header. -->
+  <section class="resume__section resume__elsewhere">
     <h2>Elsewhere</h2>
     <ul class="resume__list">
       <li><a href="mailto:bsaranga@gmail.com">Email</a></li>
