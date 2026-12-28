@@ -1,30 +1,60 @@
-<section class="intro">
-  <figure class="intro__portrait">
-    <!-- Both 480px square WebP. The theme picks which one shows — see .portrait--* in site.css. -->
-    <img class="portrait portrait--light" src="/static/img/me-moi-white.webp" alt="Saranga" width="480" height="480">
-    <img class="portrait portrait--dark" src="/static/img/me-moi.webp" alt="Saranga" width="480" height="480">
-  </figure>
+<section class="hero">
+  <div class="intro">
+    <div class="intro__media">
+      <figure class="intro__portrait">
+        <!-- Both 480px square WebP. The theme picks which one shows — see .portrait--* in site.css. -->
+        <img class="portrait portrait--light" src="/static/img/white-moi.webp" alt="Saranga" width="480" height="480">
+        <img class="portrait portrait--dark" src="/static/img/dark-moi.webp" alt="Saranga" width="480" height="480">
+      </figure>
 
-  <div class="intro__text">
-    <p class="intro__eyebrow">Full-stack .NET developer · Colombo, Sri Lanka</p>
-    <h1>I’m Saranga.</h1>
-    <p class="line">
-      Currently learning about AI/ML. I’ve spent my career on software products
-      end to end — architecture, UI, delivery, and the messy parts nobody puts
-      on a slide.
-    </p>
-    <p class="line">
-      This site is where I write about the decisions that still look right after
-      the system has been running for a year — and the ones that
-      <strong>quietly fall apart</strong>.
-    </p>
-    <div class="action">
-      {% if model.Lead %}
-      <a class="btn" href="{{ model.Lead.Url }}">Read the latest</a>
-      {% endif %}
-      <span class="aside">or <a href="/blog">browse everything</a></span>
+      <div class="stickers">
+        <span class="sticker">HTTP</span>
+        <span class="sticker">WEB</span>
+        <span class="sticker">HATEOAS</span>
+        <span class="sticker">AGENTS</span>
+        <span class="sticker">COMPILERS</span>
+        <span class="sticker">MUSINGS</span>
+        <span class="sticker">RANTS</span>
+        <span class="sticker">THOUGHTS</span>
+        <span class="sticker">ETC</span>
+      </div>
+    </div>
+
+    <div class="intro__text">
+      <p class="intro__eyebrow">
+        Language agnostic developer
+        <span class="intro__place">
+          <svg class="intro__pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2c-3.87 0-7 3.13-7 7 0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span>Colombo, Sri Lanka</span>
+        </span>
+      </p>
+      <h1>I’m Saranga.</h1>
+      <p class="line">
+        Eight years into software engineering, mostly in .NET, with a fair share
+        of React and SPAs, I’ve developed a fondness for
+        <strong>fundamentals over frameworks.</strong>
+      </p>
+      <p class="line">
+        I believe good engineering should be language-agnostic, and LLMs and
+        agents are bringing us closer to that reality. Perhaps it’s time we
+        valued how developers think over which frameworks they’ve memorised.
+      </p>
+      <div class="intro__close">
+        <p class="line">
+          I also think the web took a few wrong turns. It’s time to rediscover
+          meaningful HTML, HTTP, hypermedia, HATEOAS, and the standards that made
+          the web what it is. The browser is already a remarkable platform.
+          <strong>Let’s start treating it that way.</strong>
+        </p>
+      </div>
+      <div class="action">
+        {% if model.Lead %}
+        <a class="btn" href="{{ model.Lead.Url }}">Read the latest</a>
+        {% endif %}
+        <span class="aside">or <a href="/blog">browse everything</a></span>
+      </div>
     </div>
   </div>
 </section>
-
-{% include 'partials/writing-list' %}
